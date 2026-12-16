@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — Quiz'Édu</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="bandeau"><a class="marque" href="index.html">Quiz'Édu</a><nav aria-label="Navigation principale"><a href="index.html">Accueil</a><a href="quiz.html">Quiz</a><a href="contact.html" aria-current="page">Contact</a></nav></header>
+  <main>
+    <section class="contenu">
+      <h1>Contacter l'équipe pédagogique</h1>
+      <p>Une question sur un énoncé ou une suggestion de nouveau quiz ? Écrivez-nous.</p>
+      <form id="formulaire-contact" class="formulaire-contact" novalidate>
+        <label for="nom">Nom</label>
+        <input type="text" id="nom" name="nom" autocomplete="name" required>
+        <label for="courriel">Courriel</label>
+        <input type="email" id="courriel" name="courriel" autocomplete="email" required>
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="4" required></textarea>
+        <p id="retour" class="message-erreur" role="status" aria-live="polite"></p>
+        <button type="submit">Envoyer</button>
+      </form>
+    </section>
+  </main>
+  <footer><p>© 2026 Quiz'Édu — Projet Gestion de Projet</p></footer>
+  <script src="js/contact.js"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+:root {
+  --ardoise: #374151;
+  --ardoise-fonce: #1f2937;
+  --gris: #6b7280;
+  --gris-clair: #e5e7eb;
+  --gris-pale: #f3f4f6;
+  --fond: #f9fafb;
+  --carte: #ffffff;
+  --bordure: #d1d5db;
+  --texte: #111827;
+  --erreur: #b91c1c;
+  --succes: #166534;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: var(--texte); background: var(--fond); line-height: 1.5; }
+.bandeau { display: flex; align-items: center; justify-content: space-between; padding: 1rem 2rem; background: var(--ardoise); color: var(--carte); }
+.marque { color: var(--carte); font-weight: bold; text-decoration: none; font-size: 1.25rem; }
+nav a { color: var(--carte); margin-left: 1.2rem; text-decoration: none; }
+nav a[aria-current="page"] { text-decoration: underline; }
+main { max-width: 1040px; margin: 0 auto; padding: 2rem 1.5rem; }
+.banniere { padding: 2.8rem 1.5rem; background: var(--gris-clair); border-radius: 14px; text-align: center; }
+.etiquette { text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.8rem; color: var(--ardoise); font-weight: bold; }
+.bouton, button { display: inline-block; margin-top: 1rem; padding: 0.75rem 1.4rem; background: var(--ardoise); color: var(--carte); border: 0; border-radius: 8px; text-decoration: none; font: inherit; cursor: pointer; }
+button.secondaire { background-color: var(--gris); }
+.grille-engagements, .grille-questions { display: grid; gap: 1rem; grid-template-columns: repeat(3, 1fr); }
+.grille-engagements article, .carte-question { padding: 1rem; background: var(--carte); border: 1px solid var(--bordure); border-radius: 10px; }
+.carte-question { margin: 0; }
+.carte-question legend { font-weight: bold; color: var(--ardoise-fonce); padding: 0 4px; }
+.matiere { color: var(--gris); font-size: 0.85rem; }
+.outils-quiz { display: flex; flex-wrap: wrap; gap: 0.8rem; align-items: center; margin: 1.5rem 0; }
+input, select, textarea { padding: 0.55rem; border: 1px solid var(--bordure); border-radius: 6px; font: inherit; }
+form { display: grid; gap: 1rem; }
+.formulaire-contact { max-width: 520px; gap: 0.6rem; }
+.message-erreur { color: var(--erreur); font-size: 0.95rem; }
+.message-succes { color: var(--succes); font-size: 0.95rem; }
+.correction { margin-top: 8px; padding: 8px; border-left: 4px solid var(--ardoise); background-color: var(--gris-pale); border-radius: 5px; font-size: 0.9rem; }
+footer { padding: 1.2rem; text-align: center; color: var(--gris); font-size: 0.9rem; }
+@media (max-width: 760px) {
+  .bandeau { flex-direction: column; gap: 0.5rem; }
+  .grille-engagements, .grille-questions { grid-template-columns: 1fr; }
+  main { padding: 1.2rem 1rem; }
+}

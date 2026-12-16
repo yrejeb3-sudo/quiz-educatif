@@ -1,0 +1,8 @@
+[
+  {"id": 1, "matiere": "Mathématiques", "enonce": "Combien font 7 × 8 ?", "choix": ["54", "56", "64", "48"], "bonne_reponse": 1, "explication": "7 × 8 = 56."},
+  {"id": 2, "matiere": "Mathématiques", "enonce": "Quelle est la fraction égale à 0,75 ?", "choix": ["1/2", "2/3", "3/4", "4/5"], "bonne_reponse": 2, "explication": "0,75 correspond à 75/100, soit 3/4."},
+  {"id": 3, "matiere": "Français", "enonce": "Quel est le participe passé du verbe « prendre » ?", "choix": ["Pris", "Prendu", "Prit", "Prené"], "bonne_reponse": 0, "explication": "Le participe passé de prendre est « pris »."},
+  {"id": 4, "matiere": "Histoire-Géographie", "enonce": "En quelle année la Tunisie devient-elle indépendante ?", "choix": ["1945", "1956", "1962", "1970"], "bonne_reponse": 1, "explication": "L'indépendance de la Tunisie est proclamée le 20 mars 1956."},
+  {"id": 5, "matiere": "Sciences", "enonce": "Quel organe pompe le sang dans le corps humain ?", "choix": ["Le foie", "Le poumon", "Le cœur", "Le rein"], "bonne_reponse": 2, "explication": "Le cœur est le muscle qui propulse le sang."},
+  {"id": 6, "matiere": "Anglais", "enonce": "Comment dit-on « bibliothèque » en anglais ?", "choix": ["Bookshop", "Library", "Librairy", "Bookcase"], "bonne_reponse": 1, "explication": "« Library » se traduit par bibliothèque."}
+]
