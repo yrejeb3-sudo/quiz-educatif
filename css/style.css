@@ -35,3 +35,8 @@ form { display: grid; gap: 1rem; }
 .message-succes { color: var(--succes); font-size: 0.95rem; }
 .correction { margin-top: 8px; padding: 8px; border-left: 4px solid var(--ardoise); background-color: var(--gris-pale); border-radius: 5px; font-size: 0.9rem; }
 footer { padding: 1.2rem; text-align: center; color: var(--gris); font-size: 0.9rem; }
+@media (max-width: 760px) {
+  .bandeau { flex-direction: column; gap: 0.5rem; }
+  .grille-engagements, .grille-questions { grid-template-columns: 1fr; }
+  main { padding: 1.2rem 1rem; }
+}
