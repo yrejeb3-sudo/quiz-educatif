@@ -13,6 +13,7 @@ Toutes les évolutions notables du site éducatif Quiz'Édu, rédigées pour un 
 ## Corrigé
 
 - Le formulaire de contact refuse désormais une adresse courriel sans domaine complet.
+- La recherche d'une question ignore désormais les accents et les majuscules.
 
 ## Modifié
 

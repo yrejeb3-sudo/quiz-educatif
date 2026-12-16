@@ -47,11 +47,15 @@ function afficherCorrection(questions) {
   }
 }
 
+function normaliserTexte(texte) {
+  return String(texte).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+}
+
 function filtrerQuestions(questions, critere, terme) {
-  const rechercheTexte = String(terme).toLowerCase().trim();
+  const rechercheTexte = normaliserTexte(terme);
   return questions.filter((q) => {
     const matiereOk = critere === "toutes" || q.matiere === critere;
-    const enonceOk = rechercheTexte === "" || String(q.enonce).toLowerCase().includes(rechercheTexte);
+    const enonceOk = rechercheTexte === "" || normaliserTexte(q.enonce).includes(rechercheTexte);
     return matiereOk && enonceOk;
   });
 }

@@ -13,8 +13,8 @@ QUESTIONS = [
 class TestFiltrage(unittest.TestCase):
     def test_filtre_par_matiere(self):
         self.assertEqual(len(filtrer_questions(QUESTIONS, "Mathématiques")), 2)
-    def test_recherche_ignore_casse(self):
-        self.assertEqual(filtrer_questions(QUESTIONS, "toutes", "FRACTION")[0]["id"], 2)
+    def test_recherche_ignore_accents_et_casse(self):
+        self.assertEqual(filtrer_questions(QUESTIONS, "toutes", "INDEPENDANTE")[0]["id"], 4)
     def test_combinaison_matiere_et_recherche(self):
         self.assertEqual(filtrer_questions(QUESTIONS, "Mathématiques", "fraction")[0]["id"], 2)
 
