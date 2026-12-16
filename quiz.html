@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz express — Quiz'Édu</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="bandeau">
+    <a class="marque" href="index.html">Quiz'Édu</a>
+    <nav aria-label="Navigation principale">
+      <a href="index.html">Accueil</a>
+      <a href="quiz.html" aria-current="page">Quiz</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+  <main>
+    <section class="contenu">
+      <h1>Quiz express — 6 questions</h1>
+      <p>Répondez aux questions affichées puis demandez la correction.</p>
+      <div class="outils-quiz">
+        <label for="matiere">Matière :</label>
+        <select id="matiere">
+          <option value="toutes">Toutes</option>
+          <option value="Mathématiques">Mathématiques</option>
+          <option value="Français">Français</option>
+          <option value="Histoire-Géographie">Histoire-Géographie</option>
+          <option value="Sciences">Sciences</option>
+          <option value="Anglais">Anglais</option>
+        </select>
+        <label for="recherche">Recherche :</label>
+        <input type="search" id="recherche" placeholder="Mot de l'énoncé">
+        <span id="compteur" class="matiere"></span>
+      </div>
+      <form id="formulaire-quiz" novalidate>
+        <div id="questions" class="grille-questions" aria-live="polite"></div>
+        <p id="resultat" role="status" aria-live="polite"></p>
+        <div><button type="submit">Corriger le quiz</button> <button type="button" id="bouton-reinitialiser" class="secondaire">Recommencer</button></div>
+      </form>
+    </section>
+  </main>
+  <footer><p>© 2026 Quiz'Édu — Projet Gestion de Projet</p></footer>
+  <script src="js/quiz.js"></script>
+</body>
+</html>
