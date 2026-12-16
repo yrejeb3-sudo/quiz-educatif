@@ -8,6 +8,10 @@ const reinitialiser = document.getElementById("bouton-reinitialiser");
 let toutesLesQuestions = [];
 let questionsAffichees = [];
 
+function echapperHtml(valeur) {
+  return String(valeur).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#039;");
+}
+
 function afficherQuestions(questions) {
   if (!conteneur) return;
   questionsAffichees = questions;
@@ -18,9 +22,9 @@ function afficherQuestions(questions) {
   }
   conteneur.innerHTML = questions.map((q) => `
     <fieldset class="carte-question" data-id="${q.id}">
-      <legend>${q.enonce}</legend>
-      <p class="matiere">${q.matiere}</p>
-      ${q.choix.map((choix, index) => `<label><input type="radio" name="q${q.id}" value="${index}"> ${choix}</label>`).join("")}
+      <legend>${echapperHtml(q.enonce)}</legend>
+      <p class="matiere">${echapperHtml(q.matiere)}</p>
+      ${q.choix.map((choix, index) => `<label><input type="radio" name="q${q.id}" value="${index}"> ${echapperHtml(choix)}</label>`).join("")}
     </fieldset>`).join("");
 }
 
