@@ -8,8 +8,6 @@ QUESTIONS = [
     {"id": 3, "matiere": "Français", "enonce": "Quel est le participe passé du verbe « prendre » ?", "bonne_reponse": 0},
     {"id": 4, "matiere": "Histoire-Géographie", "enonce": "En quelle année la Tunisie devient-elle indépendante ?", "bonne_reponse": 1},
 ]
-
-
 class TestFiltrage(unittest.TestCase):
     def test_filtre_par_matiere(self):
         self.assertEqual(len(filtrer_questions(QUESTIONS, "Mathématiques")), 2)
@@ -17,8 +15,6 @@ class TestFiltrage(unittest.TestCase):
         self.assertEqual(filtrer_questions(QUESTIONS, "toutes", "INDEPENDANTE")[0]["id"], 4)
     def test_combinaison_matiere_et_recherche(self):
         self.assertEqual(filtrer_questions(QUESTIONS, "Mathématiques", "fraction")[0]["id"], 2)
-
-
 class TestScore(unittest.TestCase):
     def test_aucune_reponse(self):
         self.assertEqual(calculer_score({}, QUESTIONS), 0)
@@ -28,21 +24,15 @@ class TestScore(unittest.TestCase):
         self.assertEqual(calculer_score({"1": 1, "2": 0, "3": 0, "4": 2}, QUESTIONS), 2)
     def test_score_plafonne_au_total(self):
         self.assertEqual(calculer_score({"1": 1, "2": 2}, QUESTIONS[:1]), 1)
-
-
 class TestReussite(unittest.TestCase):
     def test_seuil_atteint(self):
         self.assertTrue(est_reussi(4, 6))
     def test_seuil_non_atteint(self):
         self.assertFalse(est_reussi(2, 6))
-
-
 class TestContact(unittest.TestCase):
     def test_email_valide(self):
         self.assertTrue(valider_email("youssef@quiz-edu.tn"))
     def test_email_sans_arobase(self):
         self.assertFalse(valider_email("youssef.quiz-edu.tn"))
-
-
 if __name__ == "__main__":
     unittest.main()
