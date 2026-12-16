@@ -47,15 +47,19 @@ function afficherCorrection(questions) {
   }
 }
 
-function appliquerFiltres() {
-  const critere = matiere ? matiere.value : "toutes";
-  const terme = recherche ? recherche.value.trim().toLowerCase() : "";
-  const filtrees = toutesLesQuestions.filter((q) => {
+function filtrerQuestions(questions, critere, terme) {
+  const rechercheTexte = String(terme).toLowerCase().trim();
+  return questions.filter((q) => {
     const matiereOk = critere === "toutes" || q.matiere === critere;
-    const enonceOk = terme === "" || q.enonce.toLowerCase().includes(terme);
+    const enonceOk = rechercheTexte === "" || String(q.enonce).toLowerCase().includes(rechercheTexte);
     return matiereOk && enonceOk;
   });
-  afficherQuestions(filtrees);
+}
+
+function appliquerFiltres() {
+  const critere = matiere ? matiere.value : "toutes";
+  const terme = recherche ? recherche.value : "";
+  afficherQuestions(filtrerQuestions(toutesLesQuestions, critere, terme));
 }
 
 fetch("data/questions.json").then((reponse) => reponse.json()).then((questions) => {
