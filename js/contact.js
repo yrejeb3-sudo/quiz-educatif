@@ -3,7 +3,7 @@ const courriel = document.getElementById("courriel");
 const retour = document.getElementById("retour");
 
 function validerEmail(valeur) {
-  return valeur.includes("@");
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(valeur.trim());
 }
 
 if (formulaire) {
@@ -11,7 +11,7 @@ if (formulaire) {
     evenement.preventDefault();
     if (!validerEmail(courriel.value)) {
       retour.className = "message-erreur";
-      retour.textContent = "Veuillez saisir une adresse courriel valide.";
+      retour.textContent = "Veuillez saisir une adresse courriel complète (ex. nom@domaine.tn).";
       return;
     }
     retour.className = "message-succes";
